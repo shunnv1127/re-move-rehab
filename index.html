@@ -24,6 +24,7 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;display:flex;jus
 nav button{background:none;color:#687887;padding:7px;font-size:12px}
 nav button.active{color:#397db8;font-weight:bold}
 .page{display:none}.page.active{display:block}
+.exercise{border:1px solid #e8edf1;border-radius:14px;padding:14px;margin:10px 0;background:#fff}.exercise h3{font-size:15px;margin:0 0 7px}
 .record{border-bottom:1px solid #edf0f2;padding:12px 0;font-size:13px;line-height:1.8}
 .notice{background:#fff6e5;padding:13px;border-radius:12px;color:#765b27;font-size:12px;line-height:1.7}
 </style>
@@ -49,7 +50,7 @@ nav button.active{color:#397db8;font-weight:bold}
 <div class="notice">安全提醒：训练动作和强度应以医生、康复治疗师批准的方案为准。若出现新发或加重的无力、麻木、步态恶化等症状，请停止训练并及时联系医生。</div>
 </section>
 
-<section id="log" class="page">
+<section id="library" class="page"><div class="card"><h2>动作练习库</h2><p>按身体部位查看动作要点。这里只作学习辅助，不是个体化处方。</p><div class="notice">重要：有颈髓血管畸形及栓塞治疗史。以下动作须先经医生或康复治疗师确认适合；不自行增加阻力、幅度、次数或训练时间，不做憋气、强力牵拉和快速摆动。</div><label>选择部位</label><select id="libraryFilter" onchange="filterExercises()"><option value="全部">全部部位</option><option value="肩部">右肩</option><option value="肘部">右肘</option><option value="手部">右手/手指</option><option value="髋部">右髋</option><option value="膝部">右膝</option><option value="踝部">右踝</option></select><article class="exercise" data-part="肩部"><h3>右肩｜桌面辅助前滑</h3><p>目的：在支撑下练习肩部前方活动。坐稳，前臂放在桌面或毛巾上，在治疗师允许的范围内缓慢向前滑动，再回到起点。避免耸肩、躯干歪斜或疼痛，不追求更大幅度。</p></article><article class="exercise" data-part="肘部"><h3>右肘｜有支撑的屈伸肘</h3><p>目的：练习肘关节平稳屈伸。坐位，前臂放在桌面或枕垫上，在舒适范围内缓慢屈肘再回位。不强行掰动，不把肘关节顶到锁死位置。</p></article><article class="exercise" data-part="手部"><h3>右手｜手腕中立位的轻柔伸指</h3><p>目的：练习手指主动打开。前臂有支撑，手腕保持自然中立，尝试轻轻伸开手指，必要时由另一只手或治疗师辅助。不强拉蜷缩的手指，避免手腕后仰和憋气。</p></article><article class="exercise" data-part="髋部"><h3>右髋｜坐位轻微重心转移</h3><p>目的：在安全支撑下感受左右坐骨承重。坐在稳固椅子上，双脚有支撑，经治疗师确认后轻微向右转移重心，再回到中间。保持躯干直立，不歪倒。</p></article><article class="exercise" data-part="膝部"><h3>右膝｜坐位小范围膝伸展</h3><p>目的：练习膝关节主动控制。坐稳，缓慢将小腿向前移动至舒适范围，再慢慢放回。膝盖朝向脚尖，避免膝内扣；不自行增加阻力。</p></article><article class="exercise" data-part="踝部"><h3>右踝｜坐位轻柔勾脚</h3><p>目的：练习踝背屈控制。坐位，脚跟留在地面，缓慢尝试将前脚掌抬起，再放下。避免脚向外翻、用力抓地或快速反复。</p></article></div></section><section id="log" class="page">
 <div class="card">
 <h2>记录一次训练</h2>
 <label>日期</label><input id="date" type="date">
@@ -93,7 +94,7 @@ nav button.active{color:#397db8;font-weight:bold}
 </div>
 </section>
 
-<nav>
+<nav><button onclick="show('library',this)">▣<br>动作</button>
 <button class="active" onclick="show('home',this)">⌂<br>首页</button>
 <button onclick="show('log',this)">＋<br>训练</button>
 <button onclick="show('history',this)">▤<br>历史</button>
@@ -112,6 +113,7 @@ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'))
 if(btn)btn.classList.add('active');
 if(id==='history')render();
 }
+function filterExercises(){const chosen=document.getElementById('libraryFilter').value;document.querySelectorAll('.exercise').forEach(el=>{el.style.display=(chosen==='全部'||el.dataset.part===chosen)?'block':'none';});}
 function addRecord(){
 let activity=document.getElementById('activity').value.trim();
 if(!activity){alert('请填写训练内容');return;}
