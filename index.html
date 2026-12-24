@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fa">
+<title>RE:MOVE 神经康复助手</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fa;color:#263442;font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding:20px 16px 90px}
+header{font-size:25px;font-weight:bold;color:#397db8;margin:10px 0 25px}
+header small{display:block;font-size:12px;color:#8995a0;font-weight:normal;margin-top:5px}
+.card{background:white;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 3px 15px #00000008}
+h2{font-size:17px}
+p{font-size:13px;color:#788590;line-height:1.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#eaf2f8;border-radius:15px;padding:17px}
+.tile b{display:block;margin-top:8px}
+button{border:0;border-radius:12px;background:#397db8;color:white;padding:12px 16px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dce3e9;border-radius:10px;margin:6px 0 13px;font-size:14px;background:white}
+label{font-size:13px;font-weight:600}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;display:flex;justify-content:space-around;padding:12px 4px 25px;border-top:1px solid #e8edf1}
+nav button{background:none;color:#687887;padding:7px;font-size:12px}
+nav button.active{color:#397db8;font-weight:bold}
+.page{display:none}.page.active{display:block}
+.record{border-bottom:1px solid #edf0f2;padding:12px 0;font-size:13px;line-height:1.8}
+.notice{background:#fff6e5;padding:13px;border-radius:12px;color:#765b27;font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>RE:<span style="color:#263442">MOVE</span>
+<small>个人神经康复助手 · 每一点进步都值得记录</small></header>
+
+<section id="home" class="page active">
+<div class="card" style="background:#eaf2f8">
+<h2>今天，也向前一点。</h2>
+<p>不勉强、不攀比，记录身体真实的变化。</p>
+</div>
+<div class="grid">
+<div class="tile">✋<b>右上肢</b><small>肩 · 肘 · 腕 · 手指</small></div>
+<div class="tile">🦶<b>右下肢</b><small>髋 · 膝 · 踝 · 步态</small></div>
+</div>
+<div class="card">
+<h2>今日康复概览</h2>
+<p id="summary">今天还没有训练记录。</p>
+<button onclick="show('log')">＋ 记录训练</button>
+</div>
+<div class="notice">安全提醒：训练动作和强度应以医生、康复治疗师批准的方案为准。若出现新发或加重的无力、麻木、步态恶化等症状，请停止训练并及时联系医生。</div>
+</section>
+
+<section id="log" class="page">
+<div class="card">
+<h2>记录一次训练</h2>
+<label>日期</label><input id="date" type="date">
+<label>训练部位</label>
+<select id="area"><option>右上肢</option><option>右下肢</option><option>整体</option></select>
+<label>具体部位</label>
+<select id="part">
+<option>肩部</option><option>肘部</option><option>手腕</option><option>手指</option>
+<option>髋部</option><option>膝部</option><option>踝部</option><option>步态</option>
+</select>
+<label>训练内容</label><input id="activity" placeholder="填写已获批准的训练动作">
+<label>训练时长（分钟）</label><input id="minutes" type="number" min="0" value="10">
+<label>训练前紧张程度（0-10）</label><input id="before" type="number" min="0" max="10" value="3">
+<label>训练后紧张程度（0-10）</label><input id="after" type="number" min="0" max="10" value="3">
+<label>训练后反应</label>
+<select id="reaction"><option>无明显变化</option><option>肌张力升高</option><option>疲劳</option><option>麻木</option><option>疼痛</option><option>无力或动作变差</option></select>
+<label>备注</label><textarea id="notes" placeholder="记录耸肩、膝内扣、脚外侧着地等情况"></textarea>
+<button onclick="addRecord()">保存记录</button>
+</div>
+</section>
+
+<section id="history" class="page">
+<div class="card">
+<h2>康复历史</h2>
+<div id="records">还没有记录。</div>
+<button onclick="backup()">导出数据备份</button>
+</div>
+</section>
+
+<section id="safety" class="page">
+<div class="card">
+<h2>训练安全</h2>
+<p>1. 只记录治疗团队批准的训练内容。</p>
+<p>2. 不要因为打卡而擅自增加训练量。</p>
+<p>3. 如果训练后肌张力持续升高，暂停相关训练并咨询治疗团队。</p>
+<p>4. 新发或加重的神经症状应及时就医。</p>
+</div>
+<div class="card">
+<h2>数据隐私</h2>
+<p>记录保存在当前浏览器本地，不主动上传云端。请定期导出备份。清除浏览器数据可能导致记录丢失。</p>
+</div>
+</section>
+
+<nav>
+<button class="active" onclick="show('home',this)">⌂<br>首页</button>
+<button onclick="show('log',this)">＋<br>训练</button>
+<button onclick="show('history',this)">▤<br>历史</button>
+<button onclick="show('safety',this)">♡<br>安全</button>
+</nav>
+
+<script>
+const KEY='remove_records';
+let data=JSON.parse(localStorage.getItem(KEY)||'[]');
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+
+function show(id,btn){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+if(btn)btn.classList.add('active');
+if(id==='history')render();
+}
+function addRecord(){
+let activity=document.getElementById('activity').value.trim();
+if(!activity){alert('请填写训练内容');return;}
+data.unshift({
+date:document.getElementById('date').value,
+area:document.getElementById('area').value,
+part:document.getElementById('part').value,
+activity,
+minutes:Number(document.getElementById('minutes').value),
+before:Number(document.getElementById('before').value),
+after:Number(document.getElementById('after').value),
+reaction:document.getElementById('reaction').value,
+notes:document.getElementById('notes').value
+});
+localStorage.setItem(KEY,JSON.stringify(data));
+document.getElementById('activity').value='';
+document.getElementById('notes').value='';
+render();
+alert('记录已保存');
+show('home');
+}
+function render(){
+document.getElementById('records').innerHTML=data.length?data.map((r,i)=>
+`<div class="record"><b>${r.date} · ${r.area} · ${r.part}</b><br>${r.activity}<br>时长：${r.minutes}分钟<br>紧张程度：${r.before} → ${r.after}/10<br>反应：${r.reaction}<br>${r.notes||''}<br><button onclick="removeRecord(${i})" style="background:#fceeee;color:#a44;padding:7px 10px">删除</button></div>`
+).join(''):'还没有记录。';
+let today=new Date().toISOString().slice(0,10);
+let count=data.filter(r=>r.date===today).length;
+document.getElementById('summary').innerText='今天已记录 '+count+' 次训练，累计 '+data.length+' 条康复记录。';
+}
+function removeRecord(i){
+if(confirm('确定删除这条记录吗？')){
+data.splice(i,1);
+localStorage.setItem(KEY,JSON.stringify(data));
+render();
+}
+}
+function backup(){
+let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+let a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='RE-MOVE-康复记录.json';
+a.click();
+URL.revokeObjectURL(a.href);
+}
+render();
+</script>
+</body>
+</html>
